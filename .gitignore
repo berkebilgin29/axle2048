@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Local Netlify folder
+.netlify
+
+# Local QA screenshots and audit captures
+qa/

@@ -1,0 +1,10 @@
+{
+  "name": "Axle 2048",
+  "short_name": "Axle 2048",
+  "description": "Eksen kilitli, birleştirmeli 3D bulmaca oyunu",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#14355E",
+  "theme_color": "#14355E",
+  "lang": "tr"
+}
