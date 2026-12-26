@@ -85,7 +85,7 @@ export interface CameraFitResult {
 
 const PROBE_CAM = new THREE.PerspectiveCamera(27, 1, 0.1, 80);
 const PROBE_PROJ = new THREE.Vector3();
-const CAM_DIR = new THREE.Vector3(0, 0.945, 0.327).normalize();
+const CAM_DIR = new THREE.Vector3(0, 0.905, 0.425).normalize();
 const PROBE_CORNERS: readonly THREE.Vector3[] = (() => {
   const arr: THREE.Vector3[] = [];
   for (const x of [BOARD_FRAME_BOUNDS.minX, BOARD_FRAME_BOUNDS.maxX]) {
@@ -282,7 +282,7 @@ function seededRand(seed: number): () => number {
   };
 }
 
-const CONFETTI_HEX = ['#2EC95A', '#FFD038', '#FF8A1F', '#2E8BFF', '#F03E3A', '#9C52FF', '#FFF8E8'] as const;
+const CONFETTI_HEX = ['#E84C22', '#F2BE42', '#73A282', '#3E74BA', '#7E549C', '#2F8C8B', '#F7F4ED'] as const;
 
 export class AxleScene {
   private readonly renderer: THREE.WebGLRenderer;
@@ -376,7 +376,7 @@ export class AxleScene {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DRAW_CALL_BUDGET.maxPixelRatio));
     this.renderer.shadowMap.enabled = false;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.02;
+    this.renderer.toneMappingExposure = 1.04;
 
     this.scene = new THREE.Scene();
     this.backdrop = createBackdropTexture('nordic_oak');
@@ -386,7 +386,7 @@ export class AxleScene {
     const roomEnv = new RoomEnvironment();
     this.envRT = pmrem.fromScene(roomEnv, 0.04);
     this.scene.environment = this.envRT.texture;
-    this.scene.environmentIntensity = 0.68;
+    this.scene.environmentIntensity = 0.56;
     roomEnv.dispose();
     pmrem.dispose();
 
@@ -394,15 +394,15 @@ export class AxleScene {
     this.timer = new THREE.Timer();
     this.timer.connect(document);
 
-    this.hemiLight = new THREE.HemisphereLight('#FFFDF7', '#8B9CB5', 0.92);
+    this.hemiLight = new THREE.HemisphereLight('#FFFDF8', '#C9C2B6', 1.02);
     this.scene.add(this.hemiLight);
 
-    this.keyLight = new THREE.DirectionalLight('#FFF8EC', 1.35);
-    this.keyLight.position.set(4.5, 11.5, 5.2);
+    this.keyLight = new THREE.DirectionalLight('#FFF9F0', 1.24);
+    this.keyLight.position.set(5.2, 11.8, 5.4);
     this.scene.add(this.keyLight);
 
-    this.fillLight = new THREE.DirectionalLight('#CBE4FF', 0.48);
-    this.fillLight.position.set(-5.5, 6.8, -3.5);
+    this.fillLight = new THREE.DirectionalLight('#DDE8F5', 0.44);
+    this.fillLight.position.set(-5.8, 6.4, -3.2);
     this.scene.add(this.fillLight);
 
     const maxAniso = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());

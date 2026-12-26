@@ -157,7 +157,7 @@ const basicShadow = (board: boolean) =>
     map: shadowTexture(board),
     transparent: true,
     depthWrite: false,
-    opacity: board ? 0.62 : 0.70,
+    opacity: board ? 0.54 : 0.62,
   });
 
 export function anchor(b: Pick<Block, 'row' | 'col' | 'orientation'>) {
@@ -190,24 +190,25 @@ export class Board {
   readonly gate = new T.Group();
   readonly glow: T.MeshBasicMaterial;
   private readonly oak = new T.MeshPhysicalMaterial({
-    roughness: 0.42,
-    metalness: 0.04,
-    clearcoat: 0.35,
-    clearcoatRoughness: 0.28,
-    envMapIntensity: 0.78,
+    roughness: 0.64,
+    metalness: 0.02,
+    clearcoat: 0.08,
+    clearcoatRoughness: 0.45,
+    envMapIntensity: 0.58,
+    bumpScale: 0.0024,
   });
   private readonly cap: T.Mesh;
-  private readonly grout = new T.MeshStandardMaterial({ roughness: 0.82, envMapIntensity: 0.38 });
-  private readonly lip = new T.MeshStandardMaterial({ roughness: 0.72, envMapIntensity: 0.48 });
+  private readonly grout = new T.MeshStandardMaterial({ roughness: 0.88, envMapIntensity: 0.30 });
+  private readonly lip = new T.MeshStandardMaterial({ roughness: 0.80, envMapIntensity: 0.38 });
   private readonly trackMat: T.MeshPhysicalMaterial;
   private readonly track: T.InstancedMesh;
   private readonly ceramic = new T.MeshPhysicalMaterial({
     roughness: 0.82,
     metalness: 0,
-    clearcoat: 0.35,
-    clearcoatRoughness: 0.24,
-    envMapIntensity: 0.88,
-    bumpScale: 0.004,
+    clearcoat: 0.12,
+    clearcoatRoughness: 0.42,
+    envMapIntensity: 0.65,
+    bumpScale: 0.0035,
   });
   private readonly bodies: { H: T.InstancedMesh; V: T.InstancedMesh };
   private readonly shadows = new T.InstancedMesh(plane(1, 1), basicShadow(false), CAPACITY);
@@ -217,19 +218,19 @@ export class Board {
   private readonly dummy = new T.Object3D();
   private readonly color = new T.Color();
   private readonly pylonMat = new T.MeshPhysicalMaterial({
-    color: '#E53530',
-    roughness: 0.25,
-    metalness: 0.05,
-    clearcoat: 0.85,
-    clearcoatRoughness: 0.12,
+    color: '#E84C22',
+    roughness: 0.42,
+    metalness: 0.04,
+    clearcoat: 0.18,
+    clearcoatRoughness: 0.38,
   });
   private readonly brassMat = new T.MeshPhysicalMaterial({
-    color: '#FFD038',
-    emissive: '#D48800',
-    emissiveIntensity: 0.18,
-    roughness: 0.26,
-    metalness: 0.42,
-    clearcoat: 0.75,
+    color: '#A7ABB3',
+    emissive: '#000000',
+    emissiveIntensity: 0,
+    roughness: 0.36,
+    metalness: 0.55,
+    clearcoat: 0.25,
   });
   private readonly maxAnisotropy: number;
   private finish?: TileFinishId;
@@ -240,25 +241,28 @@ export class Board {
   constructor(maxAnisotropy = 4) {
     this.maxAnisotropy = maxAnisotropy;
 
-    // Grounded tabletop drop shadow
-    const shadow = new T.Mesh(plane(6.95, 6.95), basicShadow(true));
-    shadow.position.set(-0.08, -0.39, 0.14);
+    // Grounded architectural studio drop shadow
+    const shadow = new T.Mesh(plane(7.15, 7.15), basicShadow(true));
+    shadow.position.set(0.10, -0.39, 0.18);
 
-    // Continuous molded ABS/wood tray frame
+    // Subtle matte grain bump on board frame
+    this.oak.bumpMap = createSurfaceBumpTexture('matte_ceramic');
+
+    // Continuous milled tray frame
     const frame = new T.Mesh(buildTrayFrame(), this.oak);
 
-    // 4 sculpted brass corner bumper rivets (1 instanced draw call — manufactured board-game craft!)
-    const rivetGeo = new T.CylinderGeometry(0.085, 0.095, 0.05, 16);
+    // 4 tiny flush machined stainless alignment pins (Dieter Rams / Teenage Engineering craft)
+    const rivetGeo = new T.CylinderGeometry(0.042, 0.042, 0.022, 16);
     const rivets = new T.InstancedMesh(rivetGeo, this.brassMat, 4);
     const rm = new T.Matrix4();
     const cornerCoords = [
-      [-2.68, -2.68],
-      [2.68, -2.68],
-      [-2.68, 2.68],
-      [2.68, 2.68],
+      [-2.69, -2.69],
+      [2.69, -2.69],
+      [-2.69, 2.69],
+      [2.69, 2.69],
     ] as const;
     cornerCoords.forEach(([rx, rz], idx) => {
-      rm.makeTranslation(rx, 0.155, rz);
+      rm.makeTranslation(rx, 0.142, rz);
       rivets.setMatrixAt(idx, rm);
     });
     rivets.instanceMatrix.needsUpdate = true;
@@ -288,40 +292,40 @@ export class Board {
     });
     this.trackMat = new T.MeshPhysicalMaterial({
       map: trackTexture(this.maxAnisotropy),
-      roughness: 0.48,
+      roughness: 0.78,
       metalness: 0,
-      clearcoat: 0.28,
-      clearcoatRoughness: 0.35,
-      envMapIntensity: 0.68,
+      clearcoat: 0.04,
+      clearcoatRoughness: 0.55,
+      envMapIntensity: 0.42,
     });
     this.track = new T.InstancedMesh(cushionGeo, this.trackMat, 25);
 
-    // Sculpted glossy toy domino bodies (H & V instanced)
+    // Sculpted matte-resin architectural domino bodies (H & V instanced)
     this.bodies = {
-      H: new T.InstancedMesh(solid(1.91, 0.91, BLOCK_H, 0.19), this.ceramic, CAPACITY),
-      V: new T.InstancedMesh(solid(0.91, 1.91, BLOCK_H, 0.19), this.ceramic, CAPACITY),
+      H: new T.InstancedMesh(solid(1.91, 0.91, BLOCK_H, 0.16), this.ceramic, CAPACITY),
+      V: new T.InstancedMesh(solid(0.91, 1.91, BLOCK_H, 0.16), this.ceramic, CAPACITY),
     };
 
-    // Physical Hasbro-Red & Gold Exit Gate Pylons + Checkered Finish-Line Chute (zero blown-out glare!)
-    const pylonGeo = solid(0.13, 0.36, 0.32, 0.05, {
-      bevelSize: 0.022,
-      bevelThickness: 0.025,
+    // Precision machined signal-orange exit channel rails (low-profile industrial design)
+    const pylonGeo = solid(0.075, 0.34, 0.24, 0.025, {
+      bevelSize: 0.014,
+      bevelThickness: 0.016,
       bevelSegments: 3,
       curveSegments: 6,
     });
     const pylons = new T.InstancedMesh(pylonGeo, this.pylonMat, 2);
     const pm = new T.Matrix4();
-    pm.makeTranslation(-0.56, -0.04, -2.68);
+    pm.makeTranslation(-0.555, -0.02, -2.68);
     pylons.setMatrixAt(0, pm);
-    pm.makeTranslation(0.56, -0.04, -2.68);
+    pm.makeTranslation(0.555, -0.02, -2.68);
     pylons.setMatrixAt(1, pm);
     pylons.instanceMatrix.needsUpdate = true;
 
-    const pylonCapGeo = new T.CylinderGeometry(0.055, 0.06, 0.06, 14);
+    const pylonCapGeo = new T.CylinderGeometry(0.026, 0.026, 0.02, 14);
     const pylonCaps = new T.InstancedMesh(pylonCapGeo, this.brassMat, 2);
-    pm.makeTranslation(-0.56, 0.295, -2.68);
+    pm.makeTranslation(-0.555, 0.225, -2.68);
     pylonCaps.setMatrixAt(0, pm);
-    pm.makeTranslation(0.56, 0.295, -2.68);
+    pm.makeTranslation(0.555, 0.225, -2.68);
     pylonCaps.setMatrixAt(1, pm);
     pylonCaps.instanceMatrix.needsUpdate = true;
 
@@ -378,12 +382,12 @@ export class Board {
       this.clearLabels();
       this.finish = finish;
       this.ceramic.roughness = ROUGHNESS[finish];
-      this.ceramic.clearcoat = finish === 'glazed_stone' ? 1.0 : finish === 'brushed_porcelain' ? 0.58 : 0.36;
-      this.ceramic.clearcoatRoughness = finish === 'glazed_stone' ? 0.06 : finish === 'brushed_porcelain' ? 0.18 : 0.24;
-      this.ceramic.envMapIntensity = finish === 'glazed_stone' ? 1.15 : 0.88;
+      this.ceramic.clearcoat = finish === 'glazed_stone' ? 0.68 : finish === 'brushed_porcelain' ? 0.30 : 0.10;
+      this.ceramic.clearcoatRoughness = finish === 'glazed_stone' ? 0.14 : finish === 'brushed_porcelain' ? 0.28 : 0.42;
+      this.ceramic.envMapIntensity = finish === 'glazed_stone' ? 0.92 : 0.62;
       this.ceramic.bumpMap?.dispose();
       this.ceramic.bumpMap = createSurfaceBumpTexture(finish);
-      this.ceramic.bumpScale = finish === 'glazed_stone' ? 0.0015 : 0.004;
+      this.ceramic.bumpScale = finish === 'glazed_stone' ? 0.0012 : 0.0032;
       this.ceramic.needsUpdate = true;
     }
   }
@@ -419,11 +423,11 @@ export class Board {
       const isTarget = Boolean(b.isTarget);
       const mat = new T.MeshPhysicalMaterial({
         map,
-        roughness: isTarget ? 0.28 : Math.min(0.45, this.ceramic.roughness),
-        metalness: isTarget ? 0.22 : 0.02,
-        clearcoat: isTarget ? 0.85 : this.ceramic.clearcoat,
-        clearcoatRoughness: isTarget ? 0.14 : this.ceramic.clearcoatRoughness,
-        envMapIntensity: isTarget ? 1.1 : this.ceramic.envMapIntensity,
+        roughness: isTarget ? 0.42 : Math.min(0.68, this.ceramic.roughness),
+        metalness: isTarget ? 0.16 : 0.01,
+        clearcoat: isTarget ? 0.32 : this.ceramic.clearcoat,
+        clearcoatRoughness: isTarget ? 0.28 : this.ceramic.clearcoatRoughness,
+        envMapIntensity: isTarget ? 0.82 : this.ceramic.envMapIntensity,
         polygonOffset: true,
         polygonOffsetFactor: -2,
         polygonOffsetUnits: -2,
@@ -439,9 +443,8 @@ export class Board {
   }
 
   light(time: number, reduced: boolean) {
-    const pulse = reduced ? 0 : Math.sin((time * Math.PI) / 1.4);
-    this.brassMat.emissiveIntensity = 0.16 + 0.10 * pulse;
-    this.glow.opacity = 0.92 + 0.06 * pulse;
+    const pulse = reduced ? 0 : Math.sin((time * Math.PI) / 1.6);
+    this.glow.opacity = 0.84 + 0.12 * pulse;
 
     const t = time % 4;
     if (!this.crown || !this.gate.visible || time - this.lastSweep < 1 / 15) return;
@@ -512,6 +515,7 @@ export class Board {
   dispose() {
     for (const face of this.faces) this.root.remove(face);
     this.clearLabels();
+    this.oak.bumpMap?.dispose();
     this.ceramic.bumpMap?.dispose();
     this.ceramic.dispose();
     this.trackMat.map?.dispose();

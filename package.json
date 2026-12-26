@@ -18,9 +18,8 @@
     "@capacitor/haptics": "^7.0.5",
     "@capacitor/screen-orientation": "^7.0.4",
     "@capacitor/status-bar": "^7.0.6",
-    "@fontsource/fredoka": "^6.0.0",
-    "@fontsource/lilita-one": "^6.0.0",
-    "@fontsource/nunito": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@fontsource/plus-jakarta-sans": "^6.0.0",
     "three": "^0.187.0"
   },
   "devDependencies": {

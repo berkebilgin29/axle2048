@@ -34,7 +34,7 @@ export const LEVELS: readonly CuratedLevel[] = [
   level(1, "İlk Birleşme", "Üstteki 2’leri sağa kaydırıp birleştir, sonra altın bloğu çıkar", 1, 2, [
     ['V', 3, 2, 32], ['V', 0, 0, 4], ['H', 1, 1, 2], ['H', 1, 3, 2],
   ]),
-  level(6, "İkiz Taç", "Çıkışı açmak için iki altın bloğu yukarıda birleştir", 1, 2, [
+  level(6, "İkiz Taç", "Çıkışı açmak için iki 16 bloğunu yukarıda birleştir", 1, 2, [
     ['V', 3, 2, 16], ['V', 0, 2, 16],
   ]),
   level(2, "Altın Sentez", "Üst satırı temizlerken altın çifti birleştir", 1, 3, [

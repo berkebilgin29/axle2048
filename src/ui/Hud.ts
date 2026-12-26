@@ -114,70 +114,74 @@ const MODE_LABELS: Record<ActiveGameMode, string> = {
 };
 
 const THEME_LABELS: Record<BoardThemeId, string> = {
-  nordic_oak: 'Klasik Kutu',
-  kyoto_slate: 'Yeşim Masa',
-  terracotta_sun: 'Kırmızı Kutu',
-  walnut_brass: 'Ceviz Atölye',
-  aegean_marble: 'Kraliyet Mavisi',
-  midnight_plum: 'Gece Kulübü',
-  amber_sand: 'Antik Kum',
-  grand_obsidian: 'Şampiyonluk Arenası',
+  nordic_oak: 'Stüdyo Meşe',
+  kyoto_slate: 'Kyoto Taş',
+  terracotta_sun: 'Kiremit Atölye',
+  walnut_brass: 'Ceviz & Pirinç',
+  aegean_marble: 'Ege Mermeri',
+  midnight_plum: 'Gece Stüdyosu',
+  amber_sand: 'Kum Taşı',
+  grand_obsidian: 'Anodize Grafit',
 };
 
 const FINISH_LABELS: Record<TileFinishId, string> = {
-  matte_ceramic: 'Mat Oyuncak',
-  brushed_porcelain: 'Saten Emaye',
-  glazed_stone: 'Parlak ABS',
+  matte_ceramic: 'Mat Reçine',
+  brushed_porcelain: 'Fırçalı Saten',
+  glazed_stone: 'Sırlı Seramik',
 };
 
 const FINISH_DESCS: Record<TileFinishId, string> = {
-  matte_ceramic: 'Klasik pürüzsüz oyuncak dokusu',
-  brushed_porcelain: 'Fırçalanmış ince saten emaye',
-  glazed_stone: 'Yüksek parlaklıkta kalıp plastik',
+  matte_ceramic: 'Pürüzsüz mat stüdyo dokusu',
+  brushed_porcelain: 'İnce fırçalanmış saten yüzey',
+  glazed_stone: 'Yumuşak parlak seramik cila',
 };
 
-/* Hand-crafted multi-tone & chunky game SVG sprite — ZERO unicode stars/locks! */
+/* Precision geometric industrial SVG icon sprite (uniform 1.8px stroke, crisp silhouettes) */
 const ICON_SPRITE = `
 <svg class="svg-sprite" aria-hidden="true">
   <defs>
     <symbol id="i-star-on" viewBox="0 0 24 24">
-      <path d="M12 2.4l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.25 6.2 20.3l1.1-6.47-4.7-4.58 6.5-.95L12 2.4z" fill="#FFD038" stroke="#995900" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M12 4.5l1.9 4.2 4.6.65-3.3 3.2.8 4.5-4-2.1" fill="#FFF2A6" opacity="0.5"/>
+      <path d="M12 2.6l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.16l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93L12 2.6z" fill="#E6A119"/>
     </symbol>
     <symbol id="i-star-off" viewBox="0 0 24 24">
-      <path d="M12 2.4l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.25 6.2 20.3l1.1-6.47-4.7-4.58 6.5-.95L12 2.4z" fill="#D8CEBC" stroke="#A69984" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M12 2.6l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.16l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93L12 2.6z" fill="currentColor" opacity="0.2"/>
     </symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24">
-      <path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-      <rect x="5" y="10" width="14" height="11" rx="3" fill="currentColor"/>
-      <circle cx="12" cy="15.2" r="1.6" fill="#FFF9EC"/>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="11" width="14" height="10" rx="2.5"/>
+      <path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>
     </symbol>
-    <symbol id="i-crown" viewBox="0 0 24 24">
-      <path d="M3 18L4.8 7.5 9.5 11.5 12 5l2.5 6.5 4.7-4L21 18H3z" fill="#FFD038" stroke="#8C4E00" stroke-width="1.7" stroke-linejoin="round"/>
-      <rect x="4" y="18.5" width="16" height="2.6" rx="1.2" fill="#E69A00" stroke="#8C4E00" stroke-width="1.2"/>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 4h12v4a6 6 0 0 1-12 0V4z"/><path d="M6 6H3v2a3 3 0 0 0 3 3"/><path d="M18 6h3v2a3 3 0 0 1-3 3"/><path d="M12 14v5"/><path d="M8 19h8"/>
     </symbol>
-    <symbol id="i-trophy" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v4a6 6 0 0 1-5 5.91V17h3a2 2 0 0 1 2 2v2H6v-2a2 2 0 0 1 2-2h3v-4.09A6 6 0 0 1 6 7V3zm-4 2h3v3.5A3.5 3.5 0 0 1 2 5zm17 0h3a3.5 3.5 0 0 1-3 3.5V5z"/></symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 2C14.8 5.5 18 7.8 18 12.2a6 6 0 1 1-12 0c0-2.3 1.1-4.3 2.5-5.7 0 1.6.9 2.6 2 2.6.8 0 1.4-2.2 2-7.1z"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.6 2.6 0 0 1 5 .8c0 1.6-2.4 2.1-2.4 3.4"/><circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.22 1.15.8 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.8c0-1.1 1.2-1.8 2.2-1.2l11.2 6.7c.9.5.9 1.9 0 2.4L8.7 19.4c-1 .6-2.2-.1-2.2-1.2V4.8z"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></symbol>
-    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4.5" rx="1.5"/><path d="M12 8v13"/><path d="M5 12.5v7a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-7"/><path d="M12 8H7.5a2.5 2.5 0 1 1 2.4-3.2L12 8zm0 0h4.5a2.5 2.5 0 1 0-2.4-3.2L12 8z"/></symbol>
-    <symbol id="i-palette" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 0 0 0 19h1.6a2.2 2.2 0 0 0 0-4.4H12a1.8 1.8 0 0 1 0-3.6h4.2a5.3 5.3 0 0 0 5.3-5.3c0-3.1-4.3-5.7-9.5-5.7zm-4.5 9a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zm2.4-4a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zm4.8 0a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8z"/></symbol>
-    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></symbol>
-    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></symbol>
-    <symbol id="i-hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21.5h4"/><path d="M12 2.5a6.8 6.8 0 0 0-3.8 12.4c.6.5 1 1.2 1 2v.6h5.6v-.6c0-.8.4-1.5 1-2A6.8 6.8 0 0 0 12 2.5z"/></symbol>
-    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
-    <symbol id="i-flag" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3a1.5 1.5 0 0 1 1.5 1.5V5h12.8c.9 0 1.4 1 .9 1.7L17.2 9.5l2 2.8c.5.7 0 1.7-.9 1.7H5.5v6.5a1.5 1.5 0 0 1-3 0v-16A1.5 1.5 0 0 1 4 3z"/></symbol>
-    <symbol id="i-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5.5a9.5 9.5 0 0 1 0 13"/></symbol>
-    <symbol id="i-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></symbol>
-    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3" fill="currentColor"/></symbol>
-    <symbol id="i-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
-    <symbol id="i-gate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v13"/><path d="M12 16V9m-3 3l3-3 3 3"/></symbol>
-    <symbol id="i-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="8" width="9" height="8" rx="4"/><rect x="12" y="8" width="9" height="8" rx="4"/></symbol>
-    <symbol id="i-knot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></symbol>
-    <symbol id="i-twin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 5v14M17 5v14M4 9l3-4 3 4M14 15l3 4 3-4"/></symbol>
-    <symbol id="i-maze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 10h11v4H8v7M14 3v4h4v10"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3c2.4 3.4 6 5.8 6 10a6 6 0 1 1-12 0c0-2.4 1.2-4.4 2.5-5.7 0 1.6.9 2.7 2 2.7.9 0 1.5-2.1 1.5-7z"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M9.5 9.4a2.6 2.6 0 0 1 4.9.8c0 1.6-2.4 2.1-2.4 3.3"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.22 1.15.8 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.2c0-.9 1-1.5 1.8-1l10.6 6.8c.7.5.7 1.5 0 2L8.8 19.8c-.8.5-1.8-.1-1.8-1V5.2z"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/>
+      <rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>
+    </symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="8" width="18" height="4" rx="1.2"/><path d="M12 8v13"/><path d="M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"/>
+      <path d="M12 8H7.8a2.3 2.3 0 1 1 2.2-3L12 8zm0 0h4.2a2.3 2.3 0 1 0-2.2-3L12 8z"/>
+    </symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="9.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="9.5" r="1.1" fill="currentColor"/><circle cx="9.5" cy="14.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="14.5" r="1.1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M20 19v-6a4 4 0 0 0-4-4H4"/></symbol>
+    <symbol id="i-hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6.5 6.5 0 0 0-3.7 11.8c.6.5 1 1.2 1 2v.2h5.4v-.2c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 3z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3L3.5 8"/><path d="M3.5 3.5V8H8"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16"/><path d="M5 5h12l-2.2 4L17 13H5"/></symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/></symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><line x1="21" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="21" y2="15"/></symbol>
   </defs>
 </svg>`;
 
@@ -205,6 +209,10 @@ function esc(value: string): string {
   });
 }
 
+function pad2(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
 function getCosmeticLabel(id: CosmeticItem['id']): string {
   return THEME_LABELS[id as BoardThemeId] ?? FINISH_LABELS[id as TileFinishId] ?? id;
 }
@@ -229,8 +237,8 @@ export class Hud {
     this.root.appendChild(this.calloutLayer);
   }
 
-  /** Spawns a GPU-accelerated floating score/combo callout at the projected 3D merge position. */
-  public spawnCallout(xPx: number, yPx: number, text: string, accent: string, big: boolean): void {
+  /** Spawns a clean floating score/combo callout at the projected 3D merge position. */
+  public spawnCallout(xPx: number, yPx: number, text: string, _accent: string, big: boolean): void {
     while (this.calloutLayer.childElementCount >= 6) {
       this.calloutLayer.firstElementChild?.remove();
     }
@@ -239,9 +247,8 @@ export class Hud {
     el.textContent = text;
     el.style.setProperty('--cx', `${Math.round(xPx)}px`);
     el.style.setProperty('--cy', `${Math.round(yPx)}px`);
-    if (!big) el.style.color = accent === '#FFF8E8' ? '#FFFFFF' : '#FFFDF8';
     this.calloutLayer.appendChild(el);
-    window.setTimeout(() => el.remove(), 700);
+    window.setTimeout(() => el.remove(), 680);
   }
 
   public render(vm: HudViewModel): void {
@@ -261,7 +268,7 @@ export class Hud {
   public getSafeViewportRect(): SafeViewportRect {
     const vh = Math.max(1, window.innerHeight);
     const vw = Math.max(1, window.innerWidth);
-    const margin = 10;
+    const margin = 12;
     const isLandscapeMobile = vw > vh && vh <= 520;
 
     if (isLandscapeMobile) {
@@ -300,7 +307,7 @@ export class Hud {
     let bottomTop = vh;
     if (bottomEl) bottomTop = Math.min(bottomTop, bottomEl.getBoundingClientRect().top);
     if (tabBarEl) bottomTop = Math.min(bottomTop, tabBarEl.getBoundingClientRect().top);
-    const bottom = bottomTop < vh ? Math.ceil(vh - bottomTop + margin) : 104;
+    const bottom = bottomTop < vh ? Math.ceil(vh - bottomTop + margin) : 108;
 
     const cs = window.getComputedStyle(document.documentElement);
     const safeL = parseFloat(cs.getPropertyValue('--safe-left')) || 0;
@@ -323,42 +330,49 @@ export class Hud {
       ? `<div class="lock-banner" role="alert">
           Salt Okunur Kilit: Kayıt dosyası okunamadı veya daha yeni bir sürüme ait.
           ${vm.saveIssue !== 'unsupported-version'
-            ? '<button type="button" class="toy-btn toy-blue lock-reset-btn" data-act="reset-save">Yeni Kayıt Başlat</button>'
+            ? '<button type="button" class="hw-key hw-key-sm lock-reset-btn" data-act="reset-save">Yeni Kayıt</button>'
             : ''}
         </div>`
       : '';
 
     let bodyHtml = '';
     if (vm.tab === 'home') {
-      const ctaTitle = vm.allCampaignComplete ? 'SONSUZ' : 'OYNA';
+      const ctaTitle = vm.allCampaignComplete ? 'SONSUZ MOD' : 'OYNA';
       const ctaSub = vm.allCampaignComplete
-        ? `Tüm ${vm.levels.length} Bölüm Bitti`
-        : `Bölüm ${vm.nextCampaignIndex + 1} · ${nextLevel.title}`;
+        ? `${vm.levels.length}/${vm.levels.length} TAMAMLANDI`
+        : `BÖLÜM ${pad2(vm.nextCampaignIndex + 1)} · ${nextLevel.title}`;
       const ctaAct = vm.allCampaignComplete ? 'ranked' : 'quick-play';
 
-      // ZERO dark wrapper box — physical tabletop tokens sit directly on the woven felt!
       bodyHtml = `
         <div class="home-bottom-wrap">
           ${lockHtml}
-          <button type="button" class="toy-btn toy-green hero-play-btn" data-act="${ctaAct}">
-            <span class="hero-play-left">${icon('play')}<span>${esc(ctaTitle)}</span></span>
-            <span class="hero-play-ribbon">${esc(ctaSub)}</span>
+          <button type="button" class="hw-key hw-key-primary hero-play-btn" data-act="${ctaAct}">
+            <span class="hero-play-left">
+              <span class="hero-play-title">${esc(ctaTitle)}</span>
+              <span class="hero-play-sub">${esc(ctaSub)}</span>
+            </span>
+            <span class="hero-play-arrow" aria-hidden="true">${icon('arrow-r')}</span>
           </button>
-          <div class="table-tokens-row">
-            <button type="button" class="token-calendar" data-act="daily" aria-label="Günlük Bulmaca">
-              <span class="cal-header"><span class="cal-hole"></span><span>GÜNLÜK</span><span class="cal-hole"></span></span>
-              <span class="cal-body">
-                <span class="cal-value ${vm.dailyCompleted ? 'is-done' : ''}">${vm.dailyCompleted ? 'TAMAM' : `${vm.dailyMinMoves}h`}</span>
-                <span class="cal-sub">${vm.dailyCompleted ? 'Çözüldü' : 'Bugün'}</span>
+
+          <div class="mode-deck" role="group" aria-label="Oyun Modları">
+            <button type="button" class="mode-seg" data-act="daily" aria-label="Günlük Bulmaca">
+              <span class="mode-seg-head">
+                <span class="led-dot ${vm.dailyCompleted ? 'is-ok' : 'is-accent'}" aria-hidden="true"></span>
+                <span class="mode-seg-title">Günlük</span>
               </span>
+              <span class="mode-seg-meta">${vm.dailyCompleted ? 'TAMAM' : `${vm.dailyMinMoves} HAMLE`}</span>
             </button>
-            <button type="button" class="token-shield" data-act="ranked" aria-label="Sonsuz Mod">
-              <span class="token-shield-title">${icon('trophy')}<span>SONSUZ</span></span>
-              <span class="token-shield-meta">Rekor ${vm.profile.bestRankedScore}</span>
+            <button type="button" class="mode-seg" data-act="ranked" aria-label="Sonsuz Mod">
+              <span class="mode-seg-head">
+                <span class="mode-seg-title">Sonsuz</span>
+              </span>
+              <span class="mode-seg-meta">REKOR ${vm.profile.bestRankedScore}</span>
             </button>
-            <button type="button" class="token-domino" data-act="practice" aria-label="Alıştırma Modu">
-              <span class="token-domino-title">ALIŞTIRMA</span>
-              <span class="token-domino-meta">Serbest</span>
+            <button type="button" class="mode-seg" data-act="practice" aria-label="Alıştırma Modu">
+              <span class="mode-seg-head">
+                <span class="mode-seg-title">Alıştırma</span>
+              </span>
+              <span class="mode-seg-meta">SERBEST</span>
             </button>
           </div>
         </div>
@@ -368,6 +382,7 @@ export class Hud {
       const completedSet = new Set(vm.profile.completedLevels);
       const sections = chapters.map((ch) => {
         const world = CHAPTER_WORLDS[ch];
+        const pal = THEMES[world.themeId];
         const items = vm.levels
           .map((lvl, idx) => ({ lvl, idx }))
           .filter(({ lvl }) => lvl.chapter === ch);
@@ -379,32 +394,25 @@ export class Hud {
           const prevDone = idx === 0 || completedSet.has(vm.levels[idx - 1].id);
           const unlocked = prevDone || completedSet.has(lvl.id) || stars > 0;
           const isCurrent = idx === vm.nextCampaignIndex && !vm.allCampaignComplete;
-          const colorClass = !unlocked
+          const stateClass = !unlocked
             ? 'is-locked'
-            : stars > 0
-              ? 'toy-btn toy-green'
-              : isCurrent
-                ? 'toy-btn toy-gold'
-                : 'toy-btn toy-blue';
-
-          const crownHtml = isCurrent
-            ? `<svg class="node-crown-pin" aria-hidden="true"><use href="#i-crown"></use></svg>`
-            : '';
+            : isCurrent
+              ? 'is-current'
+              : stars > 0
+                ? 'is-done'
+                : 'is-open';
 
           const inner = unlocked
-            ? `<span class="level-stone-num">${idx + 1}</span>`
-            : `<span class="level-stone-lock"><svg aria-hidden="true"><use href="#i-lock"></use></svg></span>`;
+            ? `<span class="level-stone-num">${pad2(idx + 1)}</span>`
+            : `<span class="level-stone-lock">${icon('lock')}</span>`;
 
-          const starsRow = unlocked
-            ? `<div class="node-stars-row" aria-hidden="true">${renderStarsSvg(stars, 3)}</div>`
-            : `<div class="node-stars-row" aria-hidden="true" style="opacity:0.35">${renderStarsSvg(0, 3)}</div>`;
+          const starsRow = `<div class="node-stars-row ${unlocked ? '' : 'is-dim'}" aria-hidden="true">${renderStarsSvg(stars, 3)}</div>`;
 
           return `
             <div class="journey-slot">
-              ${crownHtml}
               <button
                 type="button"
-                class="level-stone ${colorClass}"
+                class="level-stone ${stateClass}"
                 data-level-idx="${idx}"
                 ${unlocked ? '' : 'disabled'}
                 aria-label="Bölüm ${idx + 1}, ${esc(lvl.title)}, ${stars} yıldız, hedef ${lvl.minMoves} hamle${unlocked ? '' : ', kilitli'}"
@@ -415,28 +423,27 @@ export class Hud {
         }).join('');
 
         return `
-          <section class="chapter-board" aria-label="Bölüm ${world.roman} ${esc(world.chapterTitle)}">
-            <div class="chapter-banner" style="background:${world.ribbon}">
-              <div class="chapter-banner-left">
-                <div class="chapter-seal" aria-hidden="true">${icon(world.seal)}</div>
-                <div class="chapter-banner-text">
-                  <span class="chapter-banner-title">BÖLÜM ${world.roman} · ${esc(world.chapterTitle.toUpperCase())}</span>
-                  <span class="chapter-banner-world">${esc(world.worldName)}</span>
+          <section class="chapter-card" aria-label="Bölüm ${world.roman} ${esc(world.chapterTitle)}">
+            <div class="chapter-head">
+              <div class="chapter-head-left">
+                <span class="chapter-swatch" aria-hidden="true">
+                  <span style="background:${pal.bg}"></span>
+                  <span style="background:${pal.frame}"></span>
+                </span>
+                <div class="chapter-head-text">
+                  <span class="chapter-code">CH ${world.roman} · ${esc(world.worldName.toUpperCase())}</span>
+                  <span class="chapter-title">${esc(world.chapterTitle)}</span>
                 </div>
               </div>
-              <div class="chapter-banner-stat">
+              <div class="chapter-stat-pill">
                 <span>${chDone}/${items.length}</span>
-                <svg aria-hidden="true"><use href="#i-star-on"></use></svg>
+                <span class="chapter-stat-sep">·</span>
+                <svg class="inline-star" aria-hidden="true"><use href="#i-star-on"></use></svg>
                 <span>${chStars}</span>
               </div>
             </div>
-            <div class="journey-stage">
-              <svg class="journey-path-svg" viewBox="0 0 500 120" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M 50 48 C 100 48, 100 76, 150 76 C 200 76, 200 46, 250 46 C 300 46, 300 76, 350 76 C 400 76, 400 48, 450 48"
-                  fill="none" stroke="rgba(42, 30, 18, 0.22)" stroke-width="10" stroke-linecap="round"/>
-                <path d="M 50 48 C 100 48, 100 76, 150 76 C 200 76, 200 46, 250 46 C 300 46, 300 76, 350 76 C 400 76, 400 48, 450 48"
-                  fill="none" stroke="#FFFDF7" stroke-width="3.5" stroke-dasharray="7 8" stroke-linecap="round"/>
-              </svg>
+            <div class="chapter-track">
+              <div class="chapter-rail" aria-hidden="true"></div>
               <div class="journey-nodes">${nodes}</div>
             </div>
           </section>
@@ -448,8 +455,8 @@ export class Hud {
           <div class="tab-inner">
             ${lockHtml}
             <div class="section-head">
-              <h1 class="section-title">Yolculuk Haritası</h1>
-              <span class="section-meta">${vm.profile.completedLevels.length}/${vm.levels.length} · ${totalStars}/${maxStars} <svg width="14" height="14" aria-hidden="true"><use href="#i-star-on"></use></svg></span>
+              <h1 class="section-title">Bölümler</h1>
+              <span class="section-meta">${vm.profile.completedLevels.length}/${vm.levels.length} · ${totalStars}/${maxStars} ★</span>
             </div>
             ${sections}
           </div>
@@ -464,18 +471,18 @@ export class Hud {
         const claimed = claimedKeys.has(chest.claimKey);
         const ready = !claimed && vm.profile.trophies >= chest.requiredTrophies;
         const cosmeticLabel = getCosmeticLabel(chest.cosmeticId);
-        let rightHtml = `<span class="chest-status-pill">${vm.profile.trophies}/${chest.requiredTrophies}</span>`;
+        let rightHtml = `<span class="status-tag">${vm.profile.trophies}/${chest.requiredTrophies}</span>`;
         if (claimed) {
-          rightHtml = `<span class="chest-status-pill is-done">Açıldı</span>`;
+          rightHtml = `<span class="status-tag is-done">Açıldı</span>`;
         } else if (ready) {
-          rightHtml = `<button type="button" class="toy-btn toy-green chest-action" data-claim-key="${esc(chest.claimKey)}">Sandık Aç</button>`;
+          rightHtml = `<button type="button" class="hw-key hw-key-primary hw-key-sm" data-claim-key="${esc(chest.claimKey)}">Sandık Aç</button>`;
         }
         return `
-          <div class="chest-card ${ready ? 'is-ready' : ''}">
-            <div class="chest-icon-box" aria-hidden="true">${icon('gift')}</div>
-            <div class="chest-info">
-              <div class="chest-name">${esc(cosmeticLabel)}</div>
-              <div class="chest-req">${chest.requiredTrophies} Kupa Kilidi · Ücretsiz</div>
+          <div class="list-card ${ready ? 'is-ready' : ''}">
+            <div class="list-icon-box" aria-hidden="true">${icon('gift')}</div>
+            <div class="list-info">
+              <div class="list-name">${esc(cosmeticLabel)}</div>
+              <div class="list-sub">${chest.requiredTrophies} Kupa · Ücretsiz</div>
             </div>
             ${rightHtml}
           </div>
@@ -488,18 +495,18 @@ export class Hud {
             ${lockHtml}
             <div class="section-head">
               <h1 class="section-title">Ödüller</h1>
-              <span class="section-meta">${vm.profile.trophies} Kupa</span>
+              <span class="section-meta">${vm.profile.trophies} KUPA</span>
             </div>
-            <section class="trophy-progress-card" aria-label="Kupa İlerlemesi">
-              <div class="section-head">
-                <strong>Kupa Yolu</strong>
-                <span class="chapter-stat">${vm.profile.trophies} / ${maxReq}</span>
+            <section class="progress-card" aria-label="Kupa İlerlemesi">
+              <div class="progress-head">
+                <span class="progress-label">KUPA YOLU</span>
+                <span class="progress-nums">${vm.profile.trophies} / ${maxReq}</span>
               </div>
               <div class="progress-track">
                 <div class="progress-fill" style="width:${pct}%"></div>
               </div>
             </section>
-            <div class="chest-list">${chestsHtml}</div>
+            <div class="card-stack">${chestsHtml}</div>
           </div>
         </main>
       `;
@@ -509,15 +516,15 @@ export class Hud {
       const finishes = COSMETIC_CATALOG.filter((c) => c.kind === 'finish');
 
       const autoCard = `
-        <div class="cosmetic-card ${vm.autoChapterTheme ? 'is-equipped' : ''}">
+        <div class="list-card ${vm.autoChapterTheme ? 'is-equipped' : ''}">
           <div class="auto-swatch" aria-hidden="true"></div>
-          <div class="cosmetic-meta">
-            <div class="cosmetic-name">Otomatik · Bölüme Göre</div>
-            <div class="cosmetic-sub">Her bölüm kendi 3D masa dünyasında açılır</div>
+          <div class="list-info">
+            <div class="list-name">Otomatik · Bölüme Göre</div>
+            <div class="list-sub">Her bölüm kendi 3D masa dünyasında açılır</div>
           </div>
           ${vm.autoChapterTheme
-            ? '<button type="button" class="toy-btn toy-gold cosmetic-btn" disabled>Aktif</button>'
-            : '<button type="button" class="toy-btn toy-green cosmetic-btn" data-act="auto-theme">Aç</button>'}
+            ? '<span class="status-tag is-active">Aktif</span>'
+            : '<button type="button" class="hw-key hw-key-primary hw-key-sm" data-act="auto-theme">Aç</button>'}
         </div>
       `;
 
@@ -529,19 +536,19 @@ export class Hud {
           ? 'Varsayılan'
           : `${MILESTONE_CHESTS.find((m) => m.claimKey === (item.unlock as { chestKey: string }).chestKey)?.requiredTrophies ?? 0} Kupa Sandığı`;
         const btnHtml = isEquipped
-          ? `<button type="button" class="toy-btn toy-gold cosmetic-btn" disabled>Sabitli</button>`
+          ? `<span class="status-tag is-active">Seçili</span>`
           : isUnlocked
-            ? `<button type="button" class="toy-btn toy-blue cosmetic-btn" data-equip-theme="${item.id}">Sabitle</button>`
-            : `<button type="button" class="toy-btn toy-ivory cosmetic-btn" disabled>Kilitli</button>`;
+            ? `<button type="button" class="hw-key hw-key-sm" data-equip-theme="${item.id}">Sabitle</button>`
+            : `<span class="status-tag">Kilitli</span>`;
         return `
-          <div class="cosmetic-card ${isEquipped ? 'is-equipped' : ''}">
+          <div class="list-card ${isEquipped ? 'is-equipped' : ''}">
             <div class="swatch-group" aria-hidden="true">
               <span style="background:${pal.bg}"></span>
               <span style="background:${pal.frame}"></span>
             </div>
-            <div class="cosmetic-meta">
-              <div class="cosmetic-name">${esc(THEME_LABELS[item.id])}</div>
-              <div class="cosmetic-sub">${isUnlocked ? 'Açık · Masa Sürümü' : chestReq}</div>
+            <div class="list-info">
+              <div class="list-name">${esc(THEME_LABELS[item.id])}</div>
+              <div class="list-sub">${isUnlocked ? 'Stüdyo Masa Sürümü' : chestReq}</div>
             </div>
             ${btnHtml}
           </div>
@@ -555,16 +562,16 @@ export class Hud {
           ? 'Varsayılan'
           : `${MILESTONE_CHESTS.find((m) => m.claimKey === (item.unlock as { chestKey: string }).chestKey)?.requiredTrophies ?? 0} Kupa Sandığı`;
         const btnHtml = isEquipped
-          ? `<button type="button" class="toy-btn toy-gold cosmetic-btn" disabled>Seçili</button>`
+          ? `<span class="status-tag is-active">Seçili</span>`
           : isUnlocked
-            ? `<button type="button" class="toy-btn toy-blue cosmetic-btn" data-equip-finish="${item.id}">Kullan</button>`
-            : `<button type="button" class="toy-btn toy-ivory cosmetic-btn" disabled>Kilitli</button>`;
+            ? `<button type="button" class="hw-key hw-key-sm" data-equip-finish="${item.id}">Kullan</button>`
+            : `<span class="status-tag">Kilitli</span>`;
         return `
-          <div class="cosmetic-card ${isEquipped ? 'is-equipped' : ''}">
+          <div class="list-card ${isEquipped ? 'is-equipped' : ''}">
             <div class="finish-preview ${item.id}" aria-hidden="true"></div>
-            <div class="cosmetic-meta">
-              <div class="cosmetic-name">${esc(FINISH_LABELS[item.id])}</div>
-              <div class="cosmetic-sub">${isUnlocked ? esc(FINISH_DESCS[item.id]) : chestReq}</div>
+            <div class="list-info">
+              <div class="list-name">${esc(FINISH_LABELS[item.id])}</div>
+              <div class="list-sub">${isUnlocked ? esc(FINISH_DESCS[item.id]) : chestReq}</div>
             </div>
             ${btnHtml}
           </div>
@@ -577,13 +584,13 @@ export class Hud {
             ${lockHtml}
             <div class="section-head">
               <h1 class="section-title">Vitrin</h1>
-              <span class="section-meta">8 Masa Dünyası</span>
+              <span class="section-meta">8 MASA SÜRÜMÜ</span>
             </div>
-            <div class="chapter-label on-table">Masa &amp; Bölüm Temaları</div>
-            <div class="cosmetic-grid">${autoCard}${themeCards}</div>
-            <div class="chapter-label on-table">Taş Kaplamaları</div>
-            <div class="cosmetic-grid">${finishCards}</div>
-            <div class="zero-p2w-note">Tüm sürümler ve kaplamalar yalnızca görünümü değiştirir; oyun kuralları herkes için eşittir.</div>
+            <div class="group-kicker">MASA &amp; BÖLÜM TEMALARI</div>
+            <div class="card-stack">${autoCard}${themeCards}</div>
+            <div class="group-kicker">TAŞ YÜZEYLERİ</div>
+            <div class="card-stack">${finishCards}</div>
+            <p class="zero-p2w-note">Tüm sürümler yalnızca görünümü değiştirir; oyun kuralları herkes için eşittir.</p>
           </div>
         </main>
       `;
@@ -595,13 +602,14 @@ export class Hud {
           <div class="shell-header-inner">
             <div class="brand-mark">
               <span class="brand-title">AXLE</span>
+              <span class="brand-dot" aria-hidden="true"></span>
               <span class="brand-sub">2048</span>
             </div>
-            <div class="header-badges">
-              <div class="stat-readout" aria-label="${vm.profile.trophies} Kupa">${icon('trophy')}<span>${vm.profile.trophies}</span></div>
-              <div class="stat-readout" aria-label="${vm.dailyStreak} günlük seri">${icon('flame')}<span>${vm.dailyStreak}</span></div>
-              <button type="button" class="toy-btn toy-ivory icon-btn" data-act="help" aria-label="Nasıl Oynanır">${icon('help')}</button>
-              <button type="button" class="toy-btn toy-ivory icon-btn" data-act="settings" aria-label="Ayarlar">${icon('gear')}</button>
+            <div class="header-right">
+              <div class="stat-pill" aria-label="${vm.profile.trophies} Kupa">${icon('trophy')}<span>${vm.profile.trophies}</span></div>
+              <div class="stat-pill" aria-label="${vm.dailyStreak} günlük seri">${icon('flame')}<span>${vm.dailyStreak}</span></div>
+              <button type="button" class="hw-key icon-key" data-act="help" aria-label="Nasıl Oynanır">${icon('help')}</button>
+              <button type="button" class="hw-key icon-key" data-act="settings" aria-label="Ayarlar">${icon('gear')}</button>
             </div>
           </div>
         </header>
@@ -633,10 +641,10 @@ export class Hud {
     const isPuzzleLike = vm.matchMode === 'puzzle' || vm.matchMode === 'daily';
     const badge =
       vm.matchMode === 'puzzle'
-        ? `Bölüm ${vm.levelIndex + 1}/${vm.levels.length}`
+        ? `${pad2(vm.levelIndex + 1)}/${vm.levels.length}`
         : vm.matchMode === 'daily'
-          ? `Günlük · ${vm.dailyDateKey.slice(5)}`
-          : MODE_LABELS[vm.matchMode];
+          ? `GÜNLÜK · ${vm.dailyDateKey.slice(5)}`
+          : MODE_LABELS[vm.matchMode].toUpperCase();
 
     const subName =
       vm.matchMode === 'puzzle'
@@ -651,18 +659,18 @@ export class Hud {
 
     let feedbackHtml = `<div class="subtitle-tip">${esc(vm.levelSubtitle)}</div>`;
     if (vm.toastText) {
-      feedbackHtml = `<div class="toast-banner" role="status">${esc(vm.toastText)}</div>`;
+      feedbackHtml = `<div class="status-pill" role="status">${esc(vm.toastText)}</div>`;
     } else if (vm.puzzleDeadEnd) {
-      feedbackHtml = `<div class="deadend-banner" role="alert">Çıkmaz! Geri Al veya Sıfırla</div>`;
+      feedbackHtml = `<div class="status-pill is-warn" role="alert"><span class="led-dot is-accent"></span>Çıkmaz — Geri Al veya Sıfırla</div>`;
     } else if (vm.onboardingTip) {
-      feedbackHtml = `<div class="coach-pill" role="status">${esc(vm.onboardingTip)}</div>`;
+      feedbackHtml = `<div class="status-pill is-coach" role="status"><span class="led-dot is-accent"></span>${esc(vm.onboardingTip)}</div>`;
     } else if (vm.hintLoading) {
-      feedbackHtml = `<div class="hint-banner" role="status">İpucu hesaplanıyor…</div>`;
+      feedbackHtml = `<div class="status-pill" role="status">İpucu hesaplanıyor…</div>`;
     } else if (vm.hintDirection) {
       const rem = vm.hintRemaining !== null ? ` · ${vm.hintRemaining} hamle` : '';
-      feedbackHtml = `<div class="hint-banner" role="status">İpucu: ${DIR_LABELS[vm.hintDirection]}${rem}</div>`;
+      feedbackHtml = `<div class="status-pill is-hint" role="status"><span class="led-dot is-gold"></span>İpucu: ${DIR_LABELS[vm.hintDirection]}${rem}</div>`;
     } else if (vm.mergeCombo >= 2) {
-      feedbackHtml = `<div class="combo-banner" role="status">Zincir ×${vm.mergeCombo}!</div>`;
+      feedbackHtml = `<div class="status-pill is-hint" role="status"><span class="led-dot is-accent"></span>Zincir ×${vm.mergeCombo}</div>`;
     }
 
     const canHint = isPuzzleLike && vm.status === 'playing' && !vm.hintLoading;
@@ -673,26 +681,27 @@ export class Hud {
       <div class="play-root">
         <header class="hud-top">
           <div class="hud-row-primary">
-            <button type="button" class="toy-btn toy-ivory icon-btn" data-act="back" aria-label="Menüye dön">${icon('back')}</button>
-            <div class="mode-strip">
-              <div class="mode-title-wrap">
-                <span class="mode-pill-badge">${esc(badge)}</span>
-                <span class="mode-pill-name">${esc(subName)}</span>
+            <button type="button" class="hw-key icon-key" data-act="back" aria-label="Menüye dön">${icon('back')}</button>
+            <div class="instrument-bar">
+              <div class="inst-title-wrap">
+                <span class="inst-code">${esc(badge)}</span>
+                <span class="inst-name">${esc(subName)}</span>
               </div>
-              <div class="inline-stats">
-                <div class="inline-stat">
-                  <span class="stat-label">Hamle</span>
-                  <span class="stat-value">${movesVal}</span>
+              <div class="inst-divider" aria-hidden="true"></div>
+              <div class="inst-stats">
+                <div class="inst-stat">
+                  <span class="inst-label">HAMLE</span>
+                  <span class="inst-val">${movesVal}</span>
                 </div>
-                <div class="inline-stat">
-                  <span class="stat-label">Skor</span>
-                  <span class="stat-value">${vm.score}</span>
+                <div class="inst-stat">
+                  <span class="inst-label">SKOR</span>
+                  <span class="inst-val">${vm.score}</span>
                 </div>
               </div>
             </div>
             <div class="hud-actions-top">
-              <button type="button" class="toy-btn toy-ivory icon-btn" data-act="settings" aria-label="Ayarlar">${icon('gear')}</button>
-              <button type="button" class="toy-btn toy-ivory icon-btn" data-act="mute" aria-label="${vm.profile.settings.muted ? 'Sesi aç' : 'Sesi kapat'}">
+              <button type="button" class="hw-key icon-key" data-act="settings" aria-label="Ayarlar">${icon('gear')}</button>
+              <button type="button" class="hw-key icon-key" data-act="mute" aria-label="${vm.profile.settings.muted ? 'Sesi aç' : 'Sesi kapat'}">
                 ${vm.profile.settings.muted ? icon('sound-off') : icon('sound-on')}
               </button>
             </div>
@@ -701,21 +710,22 @@ export class Hud {
 
         <footer class="hud-bottom">
           <div class="feedback-strip">${feedbackHtml}</div>
-          <nav class="dock" aria-label="Oyun Kontrolleri">
-            <button type="button" class="toy-btn toy-blue dock-btn ${vm.canUndo ? suggestClass : ''}" data-act="undo" ${vm.canUndo ? '' : 'disabled'} aria-label="Geri Al (Z)">
-              ${icon('undo')}<span class="dock-label">Geri Al</span>
+          <nav class="transport-deck" aria-label="Oyun Kontrolleri">
+            <button type="button" class="hw-key deck-key ${vm.canUndo ? suggestClass : ''}" data-act="undo" ${vm.canUndo ? '' : 'disabled'} aria-label="Geri Al (Z)">
+              ${icon('undo')}<span class="deck-label">Geri Al</span>
             </button>
-            <button type="button" class="toy-btn toy-gold dock-btn" data-act="hint" ${canHint ? '' : 'disabled'} aria-label="İpucu (H)">
-              ${icon('hint')}<span class="dock-label">İpucu</span>
+            <button type="button" class="hw-key deck-key" data-act="hint" ${canHint ? '' : 'disabled'} aria-label="İpucu (H)">
+              <span class="deck-icon-wrap">${icon('hint')}${canHint ? '<span class="key-dot is-gold" aria-hidden="true"></span>' : ''}</span>
+              <span class="deck-label">İpucu</span>
             </button>
-            <button type="button" class="toy-btn ${vm.resetArmed ? 'toy-red' : 'toy-orange'} dock-btn ${suggestClass}" data-act="reset" aria-label="Sıfırla (R)">
-              ${icon('reset')}<span class="dock-label">${resetLabel}</span>
+            <button type="button" class="hw-key deck-key ${vm.resetArmed ? 'hw-key-primary' : ''} ${suggestClass}" data-act="reset" aria-label="Sıfırla (R)">
+              ${icon('reset')}<span class="deck-label">${resetLabel}</span>
             </button>
-            <button type="button" class="toy-btn toy-red dock-btn" data-act="surrender" aria-label="Bitir">
-              ${icon('flag')}<span class="dock-label">Bitir</span>
+            <button type="button" class="hw-key deck-key is-finish" data-act="surrender" aria-label="Bitir">
+              ${icon('flag')}<span class="deck-label">Bitir</span>
             </button>
           </nav>
-          <div class="kbd-hint" aria-hidden="true">← ↑ ↓ → veya WASD · Z Geri Al · H İpucu · R Sıfırla</div>
+          <div class="kbd-hint" aria-hidden="true">← ↑ ↓ → · WASD · Z Geri Al · H İpucu · R Sıfırla</div>
         </footer>
       </div>
     `;
@@ -744,35 +754,31 @@ export class Hud {
     }
   }
 
-  private rivetsHtml(): string {
-    return '<div class="modal-rivets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>';
-  }
-
   private renderHelpModal(): void {
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.innerHTML = `
-      <div class="modal-card" role="dialog" aria-modal="true" aria-label="Nasıl Oynanır" tabindex="-1">
-        ${this.rivetsHtml()}
-        <div class="modal-ribbon is-blue"><h2 class="modal-title">NASIL OYNANIR?</h2></div>
-        <div class="modal-content">
-          <div class="help-steps">
-            <div class="help-step">
-              <span class="help-step-badge">1</span>
-              <span class="help-step-text"><strong>Eksen Kilidi:</strong> Sağa/sola kaydırmak yalnızca yatay, yukarı/aşağı kaydırmak yalnızca dikey taşları oynatır.</span>
-            </div>
-            <div class="help-step">
-              <span class="help-step-badge">2</span>
-              <span class="help-step-text"><strong>Trafiği Erit:</strong> Aynı şeritteki eşit iki taş çarpışınca birleşerek 2× değere çıkar ve 2 hücrelik boşluk açar.</span>
-            </div>
-            <div class="help-step">
-              <span class="help-step-badge">3</span>
-              <span class="help-step-text"><strong>Altın Çıkış:</strong> Taçlı altın bloğun önünü aç ve damalı bitiş kapısından çıkar! Her bölüm yeni bir masa dünyası açar.</span>
-            </div>
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Nasıl Oynanır" tabindex="-1">
+        <div class="modal-head">
+          <span class="modal-kicker">KILAVUZ</span>
+          <h2 class="modal-title">Nasıl Oynanır</h2>
+        </div>
+        <div class="help-steps">
+          <div class="help-step">
+            <span class="help-step-num">01</span>
+            <span class="help-step-text"><strong>Eksen Kilidi:</strong> Sağa/sola kaydırmak yalnızca yatay, yukarı/aşağı kaydırmak yalnızca dikey taşları oynatır.</span>
           </div>
-          <div class="modal-actions">
-            <button type="button" class="toy-btn toy-green" data-act="close-help">Anladım!</button>
+          <div class="help-step">
+            <span class="help-step-num">02</span>
+            <span class="help-step-text"><strong>Trafiği Erit:</strong> Aynı şeritteki eşit iki taş çarpışınca birleşerek 2× değere çıkar ve 2 hücrelik boşluk açar.</span>
           </div>
+          <div class="help-step">
+            <span class="help-step-num">03</span>
+            <span class="help-step-text"><strong>Çıkış Kanalı:</strong> Taçlı altın bloğun önünü aç ve üst çıkıştan kaydır. Her 5 bölümde yeni bir masa dünyası açılır.</span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="hw-key hw-key-primary" data-act="close-help">Anladım</button>
         </div>
       </div>
     `;
@@ -783,7 +789,7 @@ export class Hud {
     });
     this.root.appendChild(backdrop);
     this.modalEl = backdrop;
-    backdrop.querySelector<HTMLElement>('.modal-card')?.focus();
+    backdrop.querySelector<HTMLElement>('.modal-sheet')?.focus();
   }
 
   private renderSettingsModal(vm: HudViewModel): void {
@@ -792,7 +798,7 @@ export class Hud {
     backdrop.className = 'modal-backdrop';
     const assistBtns = ASSIST_LABELS.map(
       (a) =>
-        `<button type="button" class="toy-btn ${s.assistProfile === a.id ? 'toy-blue' : 'toy-ivory'} assist-btn" data-assist="${a.id}">${a.label}</button>`,
+        `<button type="button" class="seg-btn ${s.assistProfile === a.id ? 'is-active' : ''}" data-assist="${a.id}">${a.label}</button>`,
     ).join('');
 
     const lockNotice = vm.profile.readOnlyLock
@@ -800,35 +806,41 @@ export class Hud {
       : '';
 
     backdrop.innerHTML = `
-      <div class="modal-card" role="dialog" aria-modal="true" aria-label="Ayarlar" tabindex="-1">
-        ${this.rivetsHtml()}
-        <div class="modal-ribbon is-blue"><h2 class="modal-title">AYARLAR</h2></div>
-        <div class="modal-content">
-          ${lockNotice}
-          <div class="settings-body">
-            <div class="settings-list">
-              <div class="setting-row">
-                <span class="setting-label">Ses Efektleri</span>
-                <button type="button" class="toy-btn ${s.muted ? 'toy-ivory' : 'toy-green'} toggle-btn" data-act="toggle-muted">${s.muted ? 'Kapalı' : 'Açık'}</button>
-              </div>
-              <div class="setting-row">
-                <span class="setting-label">Titreşim</span>
-                <button type="button" class="toy-btn ${s.hapticsEnabled ? 'toy-green' : 'toy-ivory'} toggle-btn" data-act="toggle-haptics">${s.hapticsEnabled ? 'Açık' : 'Kapalı'}</button>
-              </div>
-              <div class="setting-row">
-                <span class="setting-label">Azaltılmış Hareket</span>
-                <button type="button" class="toy-btn ${s.reducedMotion ? 'toy-green' : 'toy-ivory'} toggle-btn" data-act="toggle-motion">${s.reducedMotion ? 'Açık' : 'Kapalı'}</button>
-              </div>
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Ayarlar" tabindex="-1">
+        <div class="modal-head">
+          <span class="modal-kicker">TERCİHLER</span>
+          <h2 class="modal-title">Ayarlar</h2>
+        </div>
+        ${lockNotice}
+        <div class="settings-body">
+          <div class="settings-list">
+            <div class="setting-row">
+              <span class="setting-label">Ses Efektleri</span>
+              <button type="button" class="hw-switch ${!s.muted ? 'is-on' : ''}" role="switch" aria-checked="${!s.muted}" data-act="toggle-muted" aria-label="Ses Efektleri">
+                <span class="hw-switch-thumb"></span>
+              </button>
             </div>
-            <div class="assist-section">
-              <div class="chapter-label">İpucu Yardım Profili</div>
-              <div class="assist-grid">${assistBtns}</div>
+            <div class="setting-row">
+              <span class="setting-label">Titreşim</span>
+              <button type="button" class="hw-switch ${s.hapticsEnabled ? 'is-on' : ''}" role="switch" aria-checked="${s.hapticsEnabled}" data-act="toggle-haptics" aria-label="Titreşim">
+                <span class="hw-switch-thumb"></span>
+              </button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">Azaltılmış Hareket</span>
+              <button type="button" class="hw-switch ${s.reducedMotion ? 'is-on' : ''}" role="switch" aria-checked="${s.reducedMotion}" data-act="toggle-motion" aria-label="Azaltılmış Hareket">
+                <span class="hw-switch-thumb"></span>
+              </button>
             </div>
           </div>
-          <div class="modal-actions">
-            <button type="button" class="toy-btn toy-gold" data-act="open-help-from-settings">Nasıl Oynanır?</button>
-            <button type="button" class="toy-btn toy-green" data-act="close-settings">Tamam</button>
+          <div class="assist-section">
+            <div class="group-kicker">İPUCU ÇÖZÜCÜ PROFİLİ</div>
+            <div class="seg-group">${assistBtns}</div>
           </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="hw-key" data-act="open-help-from-settings">Kılavuz</button>
+          <button type="button" class="hw-key hw-key-primary" data-act="close-settings">Tamam</button>
         </div>
       </div>
     `;
@@ -850,7 +862,7 @@ export class Hud {
 
     this.root.appendChild(backdrop);
     this.modalEl = backdrop;
-    backdrop.querySelector<HTMLElement>('.modal-card')?.focus();
+    backdrop.querySelector<HTMLElement>('.modal-sheet')?.focus();
   }
 
   private renderSurrenderModal(vm: HudViewModel): void {
@@ -862,15 +874,15 @@ export class Hud {
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.innerHTML = `
-      <div class="modal-card" role="dialog" aria-modal="true" aria-label="Koşuyu Bitir" tabindex="-1">
-        ${this.rivetsHtml()}
-        <div class="modal-ribbon is-red"><h2 class="modal-title">KOŞUYU BİTİR?</h2></div>
-        <div class="modal-content">
-          <p class="modal-subtitle">${note}</p>
-          <div class="modal-actions">
-            <button type="button" class="toy-btn toy-ivory" data-act="cancel-surrender">Devam Et</button>
-            <button type="button" class="toy-btn toy-red" data-act="confirm-surrender">Bitir</button>
-          </div>
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Koşuyu Bitir" tabindex="-1">
+        <div class="modal-head">
+          <span class="modal-kicker">ONAY</span>
+          <h2 class="modal-title">Koşuyu Bitir?</h2>
+        </div>
+        <p class="modal-subtitle">${note}</p>
+        <div class="modal-actions">
+          <button type="button" class="hw-key" data-act="cancel-surrender">Devam Et</button>
+          <button type="button" class="hw-key hw-key-primary" data-act="confirm-surrender">Bitir</button>
         </div>
       </div>
     `;
@@ -880,18 +892,18 @@ export class Hud {
 
     this.root.appendChild(backdrop);
     this.modalEl = backdrop;
-    backdrop.querySelector<HTMLElement>('.modal-card')?.focus();
+    backdrop.querySelector<HTMLElement>('.modal-sheet')?.focus();
   }
 
   private renderMatchEndModal(vm: HudViewModel): void {
     const sum = vm.matchSummary!;
     const isWin = vm.status === 'won' && !sum.abandoned;
+    const kicker = isWin ? 'TAMAMLANDI' : sum.abandoned ? 'SONLANDIRILDI' : 'SONUÇ';
     const title = isWin
-      ? (sum.mode === 'daily' ? 'GÜNLÜK TAMAMLANDI!' : 'KAPIDAN ÇIKTIN!')
+      ? (sum.mode === 'daily' ? 'Günlük Çözüldü' : 'Kapıdan Çıktın')
       : sum.abandoned
-        ? 'KOŞU SONLANDIRILDI'
-        : 'HAMLE KALMADI';
-    const ribbonClass = isWin ? 'is-win' : sum.abandoned ? 'is-red' : 'is-gold';
+        ? 'Koşu Bitirildi'
+        : 'Hamle Kalmadı';
 
     const starsEarned = sum.starsEarned;
     const levelStars = vm.profile.starsByLevel[vm.levels[vm.levelIndex]?.id ?? -1] ?? starsEarned;
@@ -901,61 +913,61 @@ export class Hud {
         : '';
 
     const badges: string[] = [];
-    if (sum.trophiesDelta > 0) badges.push(`<span class="summary-badge is-gold">+${sum.trophiesDelta} Kupa</span>`);
-    if (vm.isNewBest) badges.push(`<span class="summary-badge is-gold">Yeni Rekor!</span>`);
+    if (sum.trophiesDelta > 0) badges.push(`<span class="summary-tag is-accent">+${sum.trophiesDelta} Kupa</span>`);
+    if (vm.isNewBest) badges.push(`<span class="summary-tag is-accent">Yeni Rekor</span>`);
     if (sum.antiFarmEligible) {
-      badges.push(`<span class="summary-badge is-ok">Ödül Onaylı</span>`);
+      badges.push(`<span class="summary-tag is-ok">Ödül Onaylı</span>`);
     } else if (sum.abandoned) {
-      badges.push(`<span class="summary-badge is-warn">Erken Çıkış · Ödülsüz</span>`);
+      badges.push(`<span class="summary-tag">Erken Çıkış · Ödülsüz</span>`);
     } else if (sum.mode === 'practice') {
-      badges.push(`<span class="summary-badge">Alıştırma · Ödülsüz</span>`);
+      badges.push(`<span class="summary-tag">Alıştırma · Ödülsüz</span>`);
     } else {
-      badges.push(`<span class="summary-badge">Tekrar · +0 Kupa</span>`);
+      badges.push(`<span class="summary-tag">Tekrar · +0 Kupa</span>`);
     }
 
     const subtitle =
       isWin && vm.parMoves !== null
         ? sum.moves <= vm.parMoves
-          ? `Kusursuz hedef! ${sum.moves} hamlede çözüldü.`
-          : `${sum.moves} hamlede çözüldü (en iyi ${vm.parMoves}).`
+          ? `Kusursuz çözüm — ${sum.moves} hamlede tamamlandı.`
+          : `${sum.moves} hamlede çözüldü (hedef ${vm.parMoves}).`
         : sum.mode === 'ranked'
           ? `En yüksek taş: ${vm.highestTile}`
           : 'Yeni bir denemeyle tekrar başlayabilirsin.';
 
     const primaryBtn =
       sum.mode === 'puzzle' && isWin && vm.hasNextLevel
-        ? `<button type="button" class="toy-btn toy-green" data-act="next">Sonraki Bölüm</button>`
-        : `<button type="button" class="toy-btn toy-green" data-act="replay">Tekrar Oyna</button>`;
+        ? `<button type="button" class="hw-key hw-key-primary" data-act="next">Sonraki Bölüm</button>`
+        : `<button type="button" class="hw-key hw-key-primary" data-act="replay">Tekrar Oyna</button>`;
 
     const undoEndBtn = vm.canUndoFromEnd
-      ? `<button type="button" class="toy-btn toy-blue" data-act="undo-end">Son Hamleyi Geri Al</button>`
+      ? `<button type="button" class="hw-key full-w" data-act="undo-end">Son Hamleyi Geri Al</button>`
       : '';
 
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.innerHTML = `
-      <div class="modal-card" role="dialog" aria-modal="true" aria-label="${esc(title)}" tabindex="-1">
-        ${this.rivetsHtml()}
-        <div class="modal-ribbon ${ribbonClass}"><h2 class="modal-title">${esc(title)}</h2></div>
-        <div class="modal-content">
-          ${starsHtml}
-          <p class="modal-subtitle">${esc(subtitle)}</p>
-          <div class="summary-badges">${badges.join('')}</div>
-          <div class="modal-metrics">
-            <div class="metric-box">
-              <div class="stat-label">Hamle</div>
-              <div class="stat-value">${sum.moves}</div>
-            </div>
-            <div class="metric-box">
-              <div class="stat-label">Skor</div>
-              <div class="stat-value">${sum.score}</div>
-            </div>
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}" tabindex="-1">
+        <div class="modal-head">
+          <span class="modal-kicker">${kicker}</span>
+          <h2 class="modal-title">${esc(title)}</h2>
+        </div>
+        ${starsHtml}
+        <p class="modal-subtitle">${esc(subtitle)}</p>
+        <div class="summary-tags">${badges.join('')}</div>
+        <div class="modal-metrics">
+          <div class="metric-cell">
+            <span class="inst-label">HAMLE</span>
+            <span class="metric-val">${sum.moves}</span>
           </div>
-          ${undoEndBtn}
-          <div class="modal-actions">
-            <button type="button" class="toy-btn toy-ivory" data-act="home">Ana Menü</button>
-            ${primaryBtn}
+          <div class="metric-cell">
+            <span class="inst-label">SKOR</span>
+            <span class="metric-val">${sum.score}</span>
           </div>
+        </div>
+        ${undoEndBtn}
+        <div class="modal-actions">
+          <button type="button" class="hw-key" data-act="home">Ana Menü</button>
+          ${primaryBtn}
         </div>
       </div>
     `;
@@ -967,7 +979,7 @@ export class Hud {
 
     this.root.appendChild(backdrop);
     this.modalEl = backdrop;
-    backdrop.querySelector<HTMLElement>('.modal-card')?.focus();
+    backdrop.querySelector<HTMLElement>('.modal-sheet')?.focus();
   }
 
   private bindShellEvents(): void {
